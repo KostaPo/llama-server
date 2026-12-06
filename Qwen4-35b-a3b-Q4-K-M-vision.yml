@@ -1,0 +1,54 @@
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda13-v1.1.1
+    container_name: Qwen4-35B-A3B-chat
+    restart: unless-stopped
+    ports:
+      - "1234:8080"
+    volumes:
+      - ~/.lmstudio/models:/models
+    networks:
+      - llama-net
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    ulimits:
+      memlock: -1
+    command: >
+      --model /models/lmstudio-community/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q4_K_M.gguf
+      --mmproj /models/lmstudio-community/Qwen4-35B-A3B-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
+      --host 0.0.0.0
+      -c 131072
+      --gpu-layers 99
+      --n-cpu-moe 28
+      --load-mode none
+      --lazy-mode off
+      -ot per_layer_token_embd=CPU
+      --flash-attn on
+      --cache-type-k f16
+      --cache-type-v f16
+      --threads 12
+      --threads-batch 16
+      --parallel 1
+      --batch-size 2048
+      --ubatch-size 2048
+      --spec-type draft-mtp
+      --spec-draft-n-max 3
+      --spec-draft-p-min 0.0
+      --spec-draft-n-ubatch 64
+      --cache-ram 16384
+      --checkpoint-min-step 4096
+      --temp 0.7
+      --top-p 0.8
+      --top-k 20
+      --min-p 0.0
+      --presence-penalty 0.5
+      --reasoning off
+      --no-reasoning-preserve
+      --jinja
+      --metrics
+      --fit off
+
+networks:
+  llama-net:
+    name: llama-net

@@ -7,11 +7,16 @@ services:
       - llama-net
     ports:
       - "3000:8080"
+    volumes:
+      - open-webui:/app/backend/data
     environment:
-      - OPENAI_API_BASE_URL=http://host.docker.internal:1234/v1
+      - OPENAI_API_BASE_URL=http://llama:8080/v1
       - OPENAI_API_KEY=dummy
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - RAG_EMBEDDING_MODEL_AUTO_UPDATE=false
+
+volumes:
+  open-webui:
+
 networks:
   llama-net:
     name: llama-net

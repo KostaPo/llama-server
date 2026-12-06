@@ -8,11 +8,11 @@ services:
     environment:
       - MPLBACKEND=Agg
     command: >
-      llamacpp gemma-4-26B-A4B-it-Q6_K
+      llamacpp Qwen4-35B-A3B-Q4_K_M
       --host llama
       --port 8080
       --contexts 1,2,4,8,16,32,64,128
-      --max-tokens 200
+      --max-tokens 500
       --timeout 7200
       --output-csv /results/benchmark_results.csv
       --output-chart /results/benchmark_chart.png

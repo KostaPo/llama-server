@@ -1,7 +1,8 @@
 services:
   llama:
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda-b9294
-    container_name: Gemma-4-q6-vision
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda13-b10223
+    container_name: Gemma-4-q6-chat
+
     restart: unless-stopped
     ports:
       - "1234:8080"
@@ -14,7 +15,7 @@ services:
       - NVIDIA_VISIBLE_DEVICES=all
     command: >
       --model /models/lmstudio-community/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q6_K.gguf
-      --mmproj /models/lmstudio-community/gemma-4-26B-A4B-it-GGUF/mmproj-gemma-4-26B-A4B-it-BF16.gguf
+      --no-mmproj
       --host 0.0.0.0
       -c 131072
       --gpu-layers 99
@@ -29,7 +30,7 @@ services:
       --cache-type-v f16
       --jinja
       --metrics
-      --reasoning-budget 0
+      --reasoning off
 
 networks:
   llama-net:
