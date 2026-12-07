@@ -30,12 +30,13 @@ services:
       --parallel 1
       --batch-size 2048
       --ubatch-size 1024
-      --temp 0.7
-      --top-p 0.8
+      --temp 1.0
+      --top-p 0.95
       --top-k 20
       --min-p 0.0
-      --presence_penalty 0.5
-      --reasoning off
+      --presence_penalty 0.0
+      --reasoning on
+      --reasoning-effort low
       --jinja
       --metrics
 
