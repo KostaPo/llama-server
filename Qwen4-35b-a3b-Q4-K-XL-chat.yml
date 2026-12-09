@@ -1,0 +1,39 @@
+services:
+  strata:
+    image: ghcr.io/niko1221/strata:0.2.29-cuda13
+    container_name: Qwen4-35B-A3B-strata
+    restart: unless-stopped
+    ports:
+      - "1234:8080"
+    volumes:
+      - ~/.lmstudio/models:/models:ro
+      - strata-data:/data
+    networks:
+      - llama-net
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      FAMILY: qwen4-35b-a3b
+      MODEL: UD-Q4_K_XL
+      MODEL_PATH: /models/unsloth/Qwen4-35B-A3B-GGUF
+      CONTEXT: 256k
+      KV: int8
+      PARALLEL: "1"
+      VISION: "off"
+      DRAFTING: mtp
+      LOOP: "off"
+      TUNE: quick
+      # RETUNE: "1"            # на первом старте после смены образа, потом убрать
+      GPUS: "0"
+      API_KEY: 8b1838dd517d52c5e52231049d1c6af5a511fc4e5511d98a
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    shm_size: 2gb
+    stop_grace_period: 2m
+
+volumes:
+  strata-data:
+
+networks:
+  llama-net:
+    name: llama-net

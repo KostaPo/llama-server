@@ -1,0 +1,24 @@
+services:
+  llm-benchmark:
+    build: .
+    container_name: llm-benchmark
+    networks:
+      - llama-net
+    volumes:
+      - ./results:/results
+    environment:
+      MPLBACKEND: Agg
+      STRATA_API_KEY: 8b1838dd517d52c5e52231049d1c6af5a511fc4e5511d98a
+    command: >
+      llamacpp Qwen4-35B-A3B-Q4_K_M
+      --host strata
+      --port 8080
+      --contexts 1,2,4,8,16,32,64,128
+      --max-tokens 500
+      --timeout 7200
+      --output-csv /results/benchmark_results.csv
+      --output-chart /results/benchmark_chart.png
+
+networks:
+  llama-net:
+    external: true
